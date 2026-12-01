@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@keyframes carousel-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes carousel-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-carousel-from-right {
+  animation: carousel-from-right 400ms ease-out both;
+}
+
+.animate-carousel-from-left {
+  animation: carousel-from-left 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-carousel-from-right,
+  .animate-carousel-from-left {
+    animation-duration: 1ms;
+  }
+}
+
+:where(
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  a[href]
+) {
+  cursor: pointer;
+}
